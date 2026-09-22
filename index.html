@@ -824,14 +824,6 @@ a,
     font-size: .75rem;
 }
 
-.music-file input {
-    width: 100%;
-
-    font-size: .7rem;
-
-    color: #ccc;
-}
-
 
 /* =========================
    WHATSAPP
@@ -1041,19 +1033,17 @@ target="_blank">
 
 
 <!-- =========================
-     VERSÍCULO
+     VERSÍCULO (Dinámico)
 ========================= -->
 
 <section class="verse">
 
-<p>
-
+<p id="verseText">
 "Todo lo que hagáis, hacedlo de corazón,
 como para el Señor y no para los hombres."
-
 </p>
 
-<strong>
+<strong id="verseRef">
 — Colosenses 3:23
 </strong>
 
@@ -1581,4 +1571,5 @@ id="waCalcBtn"
 class="btn btn-whatsapp"
 href="#"
 target="_blank"
-style="display:non
+style="display:none; width: 100%; justify-content: center;">
+    
