@@ -1,1575 +1,254 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>STYLO TUPAY | Peluquería & Barbería</title>
-
-<style>
-
-:root {
-    --bg-primary: #0b0b0b;
-    --bg-secondary: #151515;
-    --bg-tertiary: #202020;
-    --gold: #d4af67;
-    --gold-light: #f0d28c;
-    --text: #f5f5f5;
-    --muted: #aaa;
-    --border: rgba(212,175,103,.25);
-    --whatsapp: #25d366;
-    --shadow: 0 15px 40px rgba(0,0,0,.45);
-}
-
-[data-theme="light"] {
-    --bg-primary: #f4f4f4;
-    --bg-secondary: #ffffff;
-    --bg-tertiary: #eeeeee;
-    --gold: #a57b32;
-    --gold-light: #c99b4c;
-    --text: #181818;
-    --muted: #666;
-    --border: rgba(0,0,0,.12);
-    --shadow: 0 10px 30px rgba(0,0,0,.12);
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--bg-primary);
-    color: var(--text);
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.6;
-    padding-bottom: 90px;
-}
-
-a {
-    text-decoration: none;
-}
-
-button,
-a,
-.card,
-.promo-box {
-    transition: .3s ease;
-}
-
-
-/* =========================
-   HERO
-========================= */
-
-.hero {
-    min-height: 650px;
-    position: relative;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    text-align: center;
-    padding: 90px 20px 50px;
-
-    background:
-        linear-gradient(
-            rgba(0,0,0,.58),
-            rgba(0,0,0,.86)
-        ),
-        url("https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1800&q=90");
-
-    background-size: cover;
-    background-position: center;
-}
-
-.hero::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-
-    width: 100%;
-    height: 120px;
-
-    background: linear-gradient(
-        transparent,
-        var(--bg-primary)
-    );
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 850px;
-}
-
-.logo-small {
-    color: var(--gold-light);
-    font-size: 15px;
-    letter-spacing: 5px;
-    margin-bottom: 15px;
-    text-transform: uppercase;
-}
-
-.hero h1 {
-    font-size: clamp(3rem, 10vw, 6rem);
-    letter-spacing: 8px;
-    color: var(--gold-light);
-    font-weight: 800;
-
-    text-shadow:
-        0 4px 20px rgba(0,0,0,.8);
-}
-
-.hero h2 {
-    font-size: clamp(1rem, 3vw, 1.5rem);
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    margin-top: 5px;
-}
-
-.hero-description {
-    color: #ddd;
-    max-width: 600px;
-    margin: 20px auto;
-}
-
-.status {
-    display: inline-block;
-
-    padding: 8px 18px;
-
-    border-radius: 30px;
-
-    margin: 10px 0 25px;
-
-    font-size: .85rem;
-    font-weight: bold;
-
-    border: 1px solid var(--whatsapp);
-    color: var(--whatsapp);
-
-    background: rgba(37,211,102,.1);
-}
-
-.hero-buttons {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.btn {
-    display: inline-flex;
-
-    justify-content: center;
-    align-items: center;
-
-    padding: 14px 25px;
-
-    border-radius: 30px;
-
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.btn-gold {
-    background: var(--gold);
-    color: #111;
-}
-
-.btn-gold:hover {
-    background: var(--gold-light);
-    transform: translateY(-3px);
-}
-
-.btn-whatsapp {
-    background: var(--whatsapp);
-    color: white;
-}
-
-.btn-whatsapp:hover {
-    transform: translateY(-3px);
-}
-
-
-/* =========================
-   TEMA
-========================= */
-
-.theme-button {
-    position: absolute;
-
-    z-index: 10;
-
-    top: 20px;
-    right: 20px;
-
-    padding: 9px 15px;
-
-    background: rgba(0,0,0,.55);
-
-    color: white;
-
-    border: 1px solid var(--gold);
-
-    border-radius: 30px;
-
-    cursor: pointer;
-}
-
-
-/* =========================
-   NAVEGACIÓN
-========================= */
-
-.quick-nav {
-    position: relative;
-    z-index: 5;
-
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-
-    gap: 10px;
-
-    margin-top: 35px;
-}
-
-.quick-nav a {
-    color: white;
-
-    padding: 8px 15px;
-
-    border: 1px solid rgba(255,255,255,.25);
-
-    background: rgba(0,0,0,.4);
-
-    border-radius: 20px;
-
-    font-size: .85rem;
-}
-
-.quick-nav a:hover {
-    border-color: var(--gold);
-    color: var(--gold-light);
-}
-
-
-/* =========================
-   CONTENEDOR
-========================= */
-
-.container {
-    width: min(1100px, 92%);
-    margin: auto;
-}
-
-
-/* =========================
-   VERSÍCULO
-========================= */
-
-.verse {
-    background: var(--bg-secondary);
-
-    border-left: 4px solid var(--gold);
-
-    padding: 25px;
-
-    margin: 20px 0 35px;
-
-    border-radius: 12px;
-
-    text-align: center;
-
-    box-shadow: var(--shadow);
-}
-
-.verse p:first-child {
-    font-style: italic;
-}
-
-.verse strong {
-    display: block;
-
-    margin-top: 8px;
-
-    color: var(--gold);
-}
-
-
-/* =========================
-   TÍTULOS
-========================= */
-
-.section-title {
-    text-align: center;
-
-    color: var(--gold-light);
-
-    font-size: 1.8rem;
-
-    margin: 60px 0 25px;
-
-    text-transform: uppercase;
-
-    letter-spacing: 2px;
-}
-
-.section-title::after {
-    content: "";
-
-    display: block;
-
-    width: 80px;
-    height: 3px;
-
-    background: var(--gold);
-
-    margin: 10px auto;
-}
-
-
-/* =========================
-   PROMOCIONES
-========================= */
-
-.promo-section {
-    background: linear-gradient(
-        135deg,
-        var(--bg-secondary),
-        var(--bg-tertiary)
-    );
-
-    border: 1px solid var(--gold);
-
-    border-radius: 18px;
-
-    padding: 30px;
-
-    box-shadow: var(--shadow);
-}
-
-.promo-title {
-    text-align: center;
-
-    color: var(--gold-light);
-
-    font-size: 1.5rem;
-}
-
-.promo-grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(auto-fit, minmax(240px, 1fr));
-
-    gap: 18px;
-
-    margin-top: 25px;
-}
-
-.promo-box {
-    padding: 22px;
-
-    background: rgba(255,255,255,.04);
-
-    border-radius: 14px;
-
-    text-align: center;
-
-    border: 1px solid var(--border);
-}
-
-.promo-box:hover {
-    transform: translateY(-5px);
-
-    border-color: var(--gold);
-}
-
-.promo-box h3 {
-    margin-bottom: 8px;
-}
-
-.promo-price {
-    color: var(--gold-light);
-
-    font-size: 1.5rem;
-
-    font-weight: bold;
-
-    margin: 12px;
-}
-
-
-/* =========================
-   RESERVA
-========================= */
-
-.booking {
-    text-align: center;
-
-    background:
-        linear-gradient(
-            rgba(0,0,0,.75),
-            rgba(0,0,0,.88)
-        ),
-        url("https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1500&q=85");
-
-    background-size: cover;
-
-    background-position: center;
-
-    padding: 45px 20px;
-
-    border-radius: 18px;
-
-    margin-top: 35px;
-
-    border: 1px solid var(--gold);
-
-    box-shadow: var(--shadow);
-}
-
-.booking h2 {
-    color: var(--gold-light);
-
-    margin-bottom: 10px;
-}
-
-.booking p {
-    color: #ddd;
-
-    margin-bottom: 20px;
-}
-
-
-/* =========================
-   BUSCADOR
-========================= */
-
-.search {
-    width: 100%;
-
-    padding: 15px 18px;
-
-    border-radius: 12px;
-
-    border: 1px solid var(--border);
-
-    background: var(--bg-secondary);
-
-    color: var(--text);
-
-    font-size: 1rem;
-
-    outline: none;
-
-    margin-bottom: 25px;
-}
-
-.search:focus {
-    border-color: var(--gold);
-}
-
-
-/* =========================
-   GRID
-========================= */
-
-.grid {
-    display: grid;
-
-    grid-template-columns:
-        repeat(auto-fit, minmax(260px, 1fr));
-
-    gap: 20px;
-}
-
-
-/* =========================
-   TARJETAS CON IMAGEN
-========================= */
-
-.card {
-    background: var(--bg-secondary);
-
-    border: 1px solid var(--border);
-
-    border-radius: 15px;
-
-    overflow: hidden;
-
-    box-shadow: var(--shadow);
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: space-between;
-}
-
-.card:hover {
-    transform: translateY(-6px);
-
-    border-color: var(--gold);
-
-    box-shadow:
-        0 18px 45px rgba(0,0,0,.6);
-}
-
-
-/* IMAGEN */
-
-.card-image {
-    width: 100%;
-
-    height: 210px;
-
-    overflow: hidden;
-
-    position: relative;
-}
-
-.card-image img {
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-
-    display: block;
-
-    transition: transform .6s ease;
-}
-
-.card:hover .card-image img {
-    transform: scale(1.08);
-}
-
-.card-image::after {
-    content: "";
-
-    position: absolute;
-
-    inset: 0;
-
-    background: linear-gradient(
-        transparent 55%,
-        rgba(0,0,0,.55)
-    );
-}
-
-
-/* CONTENIDO */
-
-.card-content {
-    padding: 22px;
-}
-
-.card-icon {
-    font-size: 1.5rem;
-
-    margin-bottom: 5px;
-}
-
-.card h3 {
-    font-size: 1.2rem;
-}
-
-.card p {
-    color: var(--muted);
-
-    font-size: .92rem;
-
-    margin: 10px 0 20px;
-}
-
-.card-bottom {
-    display: flex;
-
-    align-items: center;
-
-    justify-content: space-between;
-
-    gap: 10px;
-}
-
-.price {
-    color: var(--gold-light);
-
-    font-size: 1.25rem;
-
-    font-weight: bold;
-}
-
-.small-btn {
-    background: var(--gold);
-
-    color: #111;
-
-    padding: 9px 15px;
-
-    border-radius: 8px;
-
-    font-weight: bold;
-}
-
-.small-btn:hover {
-    background: var(--gold-light);
-}
-
-
-/* =========================
-   CALCULADORA
-========================= */
-
-.calculator {
-    background: var(--bg-secondary);
-
-    border: 1px solid var(--border);
-
-    border-radius: 15px;
-
-    padding: 25px;
-
-    box-shadow: var(--shadow);
-}
-
-.calc-item {
-    display: flex;
-
-    justify-content: space-between;
-
-    align-items: center;
-
-    padding: 15px 5px;
-
-    border-bottom: 1px solid var(--border);
-}
-
-.calc-item label {
-    cursor: pointer;
-}
-
-.calc-item input {
-    width: 18px;
-    height: 18px;
-
-    accent-color: var(--gold);
-}
-
-.total {
-    text-align: center;
-
-    font-size: 1.4rem;
-
-    margin: 25px 0;
-
-    font-weight: bold;
-}
-
-#totalAmount {
-    color: var(--gold-light);
-}
-
-
-/* =========================
-   FAQ
-========================= */
-
-.faq {
-    background: var(--bg-secondary);
-
-    border: 1px solid var(--border);
-
-    border-radius: 12px;
-
-    margin-bottom: 10px;
-
-    overflow: hidden;
-}
-
-.faq-question {
-    width: 100%;
-
-    border: none;
-
-    background: none;
-
-    color: var(--text);
-
-    padding: 18px;
-
-    text-align: left;
-
-    font-size: 1rem;
-
-    font-weight: bold;
-
-    cursor: pointer;
-
-    display: flex;
-
-    justify-content: space-between;
-}
-
-.faq-answer {
-    display: none;
-
-    padding: 0 18px 18px;
-
-    color: var(--muted);
-}
-
-.faq.active .faq-answer {
-    display: block;
-}
-
-
-/* =========================
-   UBICACIÓN
-========================= */
-
-.location {
-    text-align: center;
-
-    background: var(--bg-secondary);
-
-    padding: 30px;
-
-    margin-top: 45px;
-
-    border-radius: 15px;
-
-    border: 1px solid var(--border);
-
-    box-shadow: var(--shadow);
-}
-
-.location p {
-    color: var(--muted);
-
-    margin: 8px 0;
-}
-
-
-/* =========================
-   MÚSICA
-========================= */
-
-.music-player {
-    position: fixed;
-
-    left: 15px;
-    right: 15px;
-    bottom: 15px;
-
-    max-width: 520px;
-
-    margin: auto;
-
-    z-index: 9999;
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 10px;
-
-    padding: 10px 14px;
-
-    background: rgba(20,20,20,.97);
-
-    border: 1px solid var(--gold);
-
-    border-radius: 40px;
-
-    box-shadow: 0 10px 30px rgba(0,0,0,.6);
-}
-
-.music-btn {
-    border: none;
-
-    background: var(--gold);
-
-    color: #111;
-
-    padding: 9px 16px;
-
-    border-radius: 25px;
-
-    font-weight: bold;
-
-    cursor: pointer;
-
-    white-space: nowrap;
-}
-
-.music-file {
-    flex: 1;
-
-    min-width: 0;
-
-    color: #ccc;
-
-    font-size: .75rem;
-}
-
-
-/* =========================
-   WHATSAPP
-========================= */
-
-.whatsapp-float {
-    position: fixed;
-
-    right: 18px;
-    bottom: 85px;
-
-    width: 58px;
-    height: 58px;
-
-    border-radius: 50%;
-
-    background: var(--whatsapp);
-
-    color: white;
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
-    font-size: 1.7rem;
-
-    box-shadow:
-        0 5px 20px rgba(37,211,102,.45);
-
-    z-index: 999;
-}
-
-.whatsapp-float:hover {
-    transform: scale(1.1);
-}
-
-
-/* =========================
-   FOOTER
-========================= */
-
-footer {
-    text-align: center;
-
-    padding: 35px 20px;
-
-    margin-top: 60px;
-
-    background: #080808;
-
-    color: #777;
-}
-
-footer strong {
-    color: var(--gold);
-}
-
-
-/* =========================
-   MÓVIL
-========================= */
-
-@media(max-width:600px) {
-
-    .hero {
-        min-height: 620px;
-
-        background-attachment: scroll;
-    }
-
-    .hero h1 {
-        letter-spacing: 5px;
-    }
-
-    .theme-button {
-        top: 12px;
-        right: 12px;
-    }
-
-    .quick-nav {
-        margin-top: 25px;
-    }
-
-    .promo-section,
-    .calculator {
-        padding: 20px;
-    }
-
-    .card-image {
-        height: 190px;
-    }
-
-    .music-player {
-        bottom: 10px;
-
-        padding: 8px;
-    }
-
-    .music-file {
-        display: none;
-    }
-
-    .whatsapp-float {
-        bottom: 75px;
-    }
-}
-
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JHAIR CYBERSEC | Cybersecurity</title>
+
+    <meta name="description" content="Portafolio personal de JHAIR CYBERSEC. Ciberseguridad, hacking ético y tecnología.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #080d0a;
+            color: #e5f5e9;
+            font-family: Arial, sans-serif;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            border-bottom: 1px solid #193c27;
+        }
+
+        .logo {
+            color: #39ff88;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: #c4d6c9;
+            text-decoration: none;
+            margin-left: 18px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #39ff88;
+        }
+
+        .hero {
+            min-height: 75vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 70px 10%;
+        }
+
+        .tag {
+            color: #39ff88;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            font-size: 13px;
+        }
+
+        h1 {
+            font-size: clamp(38px, 8vw, 70px);
+            margin-bottom: 18px;
+        }
+
+        h1 span {
+            color: #39ff88;
+        }
+
+        .description {
+            color: #a6b8aa;
+            max-width: 550px;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        .buttons {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 22px;
+            border: 1px solid #39ff88;
+            border-radius: 5px;
+            text-decoration: none;
+            color: #39ff88;
+            transition: 0.3s;
+        }
+
+        .btn.primary {
+            background: #39ff88;
+            color: #080d0a;
+        }
+
+        .btn:hover {
+            background: #27c969;
+            color: #080d0a;
+        }
+
+        section {
+            padding: 65px 10%;
+            border-top: 1px solid #193c27;
+        }
+
+        h2 {
+            color: #39ff88;
+            margin-bottom: 22px;
+            font-size: 28px;
+        }
+
+        section p {
+            color: #a6b8aa;
+            line-height: 1.8;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+        }
+
+        .skill {
+            background: #101b13;
+            border: 1px solid #245335;
+            padding: 22px;
+            border-radius: 8px;
+            color: #39ff88;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #718879;
+            border-top: 1px solid #193c27;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 0 6px;
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 70vh;
+            }
+        }
+    </style>
 </head>
-
 
 <body>
 
-
-<!-- =========================
-     HERO
-========================= -->
-
-<header class="hero">
-
-<button class="theme-button" onclick="toggleTheme()">
-
-<span id="themeIcon">☀️</span>
-
-<span id="themeText">Modo claro</span>
-
-</button>
-
-
-<div class="hero-content">
-
-<div class="logo-small">
-Peluquería & Barbería
-</div>
-
-
-<h1>
-STYLO TUPAY
-</h1>
-
-
-<h2>
-Profesional • Estilo • Imagen
-</h2>
-
-
-<p class="hero-description">
-
-Dale a tu imagen el estilo que merece.
-Cortes modernos, barbería y atención profesional.
-
-</p>
-
-
-<div id="statusBadge" class="status">
-● Verificando horario...
-</div>
-
-
-<div class="hero-buttons">
-
-<a
-class="btn btn-whatsapp"
-href="https://wa.me/59172312883?text=Hola%20STYLO%20TUPAY,%20quiero%20consultar%20sobre%20un%20servicio"
-target="_blank">
-
-💬 WhatsApp
-
-</a>
-
-
-<a
-class="btn btn-gold"
-href="https://calendly.com/jhairtupa34/30min"
-target="_blank">
-
-📅 Reservar cita
-
-</a>
-
-</div>
-
-
-<nav class="quick-nav">
-
-<a href="#promos">🔥 Promos</a>
-
-<a href="#servicios">✂️ Servicios</a>
-
-<a href="#productos">💈 Productos</a>
-
-<a href="#cotizador">🧮 Cotizar</a>
-
-<a href="#faq">❓ FAQ</a>
-
-</nav>
-
-</div>
-
-</header>
-
-
-
-<main class="container">
-
-
-<!-- =========================
-     VERSÍCULO (Dinámico)
-========================= -->
-
-<section class="verse">
-
-<p id="verseText">
-"Todo lo que hagáis, hacedlo de corazón,
-como para el Señor y no para los hombres."
-</p>
-
-<strong id="verseRef">
-— Colosenses 3:23
-</strong>
-
-</section>
-
-
-
-<!-- =========================
-     PROMOCIONES
-========================= -->
-
-<section id="promos" class="promo-section">
-
-<h2 class="promo-title">
-🔥 PROMOCIONES ESPECIALES
-</h2>
-
-
-<div class="promo-grid">
-
-
-<div class="promo-box">
-
-<h3>
-🎓 Combo Universitario
-</h3>
-
-<p>
-Corte de cabello + peinado con pomada.
-</p>
-
-<div class="promo-price">
-Bs 25
-</div>
-
-<a
-class="btn btn-gold"
-href="https://wa.me/59172312883?text=Hola,%20quiero%20aprovechar%20el%20Combo%20Universitario"
-target="_blank">
-
-Pedir promo
-
-</a>
-
-</div>
-
-
-
-<div class="promo-box">
-
-<h3>
-👨‍👦 Padre e Hijo
-</h3>
-
-<p>
-2 cortes de cabello completos.
-</p>
-
-<div class="promo-price">
-Bs 55
-</div>
-
-<a
-class="btn btn-gold"
-href="https://wa.me/59172312883?text=Hola,%20quiero%20aprovechar%20la%20Promo%20Padre%20e%20Hijo"
-target="_blank">
-
-Pedir promo
-
-</a>
-
-</div>
-
-
-</div>
-
-</section>
-
-
-
-<!-- =========================
-     RESERVA
-========================= -->
-
-<section class="booking">
-
-<h2>
-📅 RESERVA TU CITA
-</h2>
-
-<p>
-Elige tu horario y asegura tu atención sin esperar.
-</p>
-
-<a
-class="btn btn-gold"
-href="https://calendly.com/jhairtupa34/30min"
-target="_blank">
-
-🕒 AGENDAR CITA
-
-</a>
-
-</section>
-
-
-
-<!-- =========================
-     SERVICIOS
-========================= -->
-
-<h2 id="servicios" class="section-title">
-
-Nuestros Servicios
-
-</h2>
-
-
-<input
-type="text"
-id="searchInput"
-class="search"
-placeholder="🔍 Buscar un servicio..."
-onkeyup="filterServices()"
->
-
-
-<div class="grid" id="servicesGrid">
-
-
-<!-- CORTE -->
-
-<div
-class="card"
-data-title="corte clasico moderno fade degradado">
-
-<div class="card-image">
-
-<img
-src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&w=900&q=85"
-alt="Corte de cabello masculino">
-
-</div>
-
-
-<div class="card-content">
-
-<div class="card-icon">
-✂️
-</div>
-
-<h3>
-Corte Clásico / Moderno
-</h3>
-
-<p>
-
-Lavado, corte al estilo deseado,
-perfilado con navaja y peinado final.
-
-</p>
-
-
-<div class="card-bottom">
-
-<span class="price">
-Bs 35
-</span>
-
-
-<a
-class="small-btn"
-href="https://wa.me/59172312883?text=Hola,%20quiero%20reservar%20un%20Corte"
-target="_blank">
-
-Reservar
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-
-
-<!-- BARBA -->
-
-<div
-class="card"
-data-title="barba perfilado afeitado">
-
-<div class="card-image">
-
-<img
-src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=85"
-alt="Perfilado de barba">
-
-</div>
-
-
-<div class="card-content">
-
-<div class="card-icon">
-🧔
-</div>
-
-<h3>
-Perfilado de Barba
-</h3>
-
-<p>
-
-Arreglo y perfilado de barba
-con acabado profesional.
-
-</p>
-
-
-<div class="card-bottom">
-
-<span class="price">
-Bs 25
-</span>
-
-
-<a
-class="small-btn"
-href="https://wa.me/59172312883?text=Hola,%20quiero%20reservar%20un%20Perfilado%20de%20Barba"
-target="_blank">
-
-Reservar
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-
-
-<!-- COMBO -->
-
-<div
-class="card"
-data-title="combo vip corte barba">
-
-<div class="card-image">
-
-<img
-src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=900&q=85"
-alt="Barbería profesional">
-
-</div>
-
-
-<div class="card-content">
-
-<div class="card-icon">
-🔥
-</div>
-
-<h3>
-Combo VIP
-</h3>
-
-<p>
-
-Corte de cabello profesional
-+ arreglo completo de barba.
-
-</p>
-
-
-<div class="card-bottom">
-
-<span class="price">
-Bs 55
-</span>
-
-
-<a
-class="small-btn"
-href="https://wa.me/59172312883?text=Hola,%20quiero%20reservar%20el%20Combo%20VIP"
-target="_blank">
-
-Reservar
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-
-</div>
-
-
-
-<!-- =========================
-     TIENDA
-========================= -->
-
-<h2 id="productos" class="section-title">
-
-💈 Tienda de Productos
-
-</h2>
-
-
-<div class="grid">
-
-
-<!-- TRIMMER -->
-
-<div class="card">
-
-<div class="card-image">
-
-<img
-src="https://images.unsplash.com/photo-1621607512214-68297480165e?auto=format&fit=crop&w=900&q=85"
-alt="Máquina trimmer profesional">
-
-</div>
-
-
-<div class="card-content">
-
-<div class="card-icon">
-⚡
-</div>
-
-<h3>
-Trimmer Profesional
-</h3>
-
-<p>
-
-Patillera de alta precisión
-para marcados y líneas.
-
-</p>
-
-
-<div class="card-bottom">
-
-<span class="price">
-Bs 220
-</span>
-
-
-<a
-class="small-btn"
-href="https://wa.me/59172312883?text=Hola,%20quiero%20comprar%20la%20Trimmer"
-target="_blank">
-
-Comprar
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-
-
-<!-- POMADA -->
-
-<div class="card">
-
-<div class="card-image">
-
-<img
-src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?auto=format&fit=crop&w=900&q=85"
-alt="Producto para cabello">
-
-</div>
-
-
-<div class="card-content">
-
-<div class="card-icon">
-✨
-</div>
-
-<h3>
-Pomada Moldeadora
-</h3>
-
-<p>
-
-Fijación fuerte y brillo natural
-a base de agua.
-
-</p>
-
-
-<div class="card-bottom">
-
-<span class="price">
-Bs 60
-</span>
-
-
-<a
-class="small-btn"
-href="https://wa.me/59172312883?text=Hola,%20quiero%20comprar%20la%20Pomada"
-target="_blank">
-
-Comprar
-
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-
-</div>
-
-
-
-<!-- =========================
-     COTIZADOR
-========================= -->
-
-<h2 id="cotizador" class="section-title">
-
-🧮 Cotiza tu Combo
-
-</h2>
-
-
-<section class="calculator">
-
-
-<div class="calc-item">
-
-<label>
-
-<input
-type="checkbox"
-value="35"
-data-name="Corte Clásico / Moderno"
-onchange="calculateTotal()">
-
-Corte Clásico / Moderno
-
-</label>
-
-<strong>
-Bs 35
-</strong>
-
-</div>
-
-
-
-<div class="calc-item">
-
-<label>
-
-<input
-type="checkbox"
-value="25"
-data-name="Perfilado de Barba"
-onchange="calculateTotal()">
-
-Perfilado de Barba
-
-</label>
-
-<strong>
-Bs 25
-</strong>
-
-</div>
-
-
-
-<div class="calc-item">
-
-<label>
-
-<input
-type="checkbox"
-value="20"
-data-name="Peinado"
-onchange="calculateTotal()">
-
-Peinado
-
-</label>
-
-<strong>
-Bs 20
-</strong>
-
-</div>
-
-
-
-<div class="total">
-
-Total estimado:
-
-<span id="totalAmount">
-Bs 0
-</span>
-
-</div>
-
-
-<a
-id="waCalcBtn"
-class="btn btn-whatsapp"
-href="#"
-target="_blank"
-style="display:none; width: 100%; justify-content: center;">
-    
+    <header>
+        <div class="logo">JHAIR CYBERSEC.</div>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#sobre-mi">Sobre mí</a>
+            <a href="#habilidades">Habilidades</a>
+            <a href="#proyectos">Proyectos</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="hero" id="inicio">
+
+            <div class="tag">CYBERSECURITY // ETHICAL HACKING</div>
+
+            <h1>Hola, soy <span>JHAIR.</span></h1>
+
+            <p class="description">
+                Explorando el mundo de la tecnología,
+                aprendiendo ciberseguridad y desarrollando
+                conocimientos en hacking ético.
+                Mi camino comienza aquí.
+            </p>
+
+            <div class="buttons">
+                <a href="#proyectos" class="btn primary">
+                    Ver proyectos
+                </a>
+
+                <a href="#sobre-mi" class="btn">
+                    Conocer más
+                </a>
+            </div>
+
+        </div>
+
+        <section id="sobre-mi">
+            <h2>01. Sobre mí</h2>
+
+            <p>
+                Soy Jhair, estudiante interesado en la
+                ciberseguridad, la tecnología y la informática.
+
+                Mi objetivo es aprender sobre seguridad
+                informática, hacking ético y protección
+                de sistemas, construyendo experiencia
+                mediante proyectos y prácticas legales.
+            </p>
+        </section>
+
+        <section id="habilidades">
+            <h2>02. Habilidades</h2>
+
+            <div class="skills">
+                <div class="skill">Linux</div>
+                <div class="skill">Python</div>
+                <div class="skill">HTML & CSS</div>
+                <div class="skill">Cybersecurity</div>
+                <div class="skill">Ethical Hacking</div>
+            </div>
+
+            <p style="margin-top:20px;">
+                Actualmente en proceso de aprendizaje.
+            </p>
+        </section>
+
+        <section id="proyectos">
+            <h2>03. Proyectos</h2>
+
+            <p>
+                Este espacio estará dedicado a mis proyectos,
+                laboratorios educativos y prácticas de
+                ciberseguridad.
+                
+                Próximamente publicaré mis primeros trabajos.
+            </p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 JHAIR CYBERSEC | Aprendiendo y construyendo.</p>
+    </footer>
+
+</body>
+</html>
