@@ -2,253 +2,696 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>JHAIR CYBERSEC | Cybersecurity</title>
+<title>JHAIR CYBERSEC | Ethical Hacking</title>
 
-    <meta name="description" content="Portafolio personal de JHAIR CYBERSEC. Ciberseguridad, hacking ético y tecnología.">
+<meta name="description" content="Portafolio de JHAIR CYBERSEC. Aprendizaje de ciberseguridad, tecnología y hacking ético.">
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta name="theme-color" content="#050a07">
 
-        html {
-            scroll-behavior: smooth;
-        }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
 
-        body {
-            background: #080d0a;
-            color: #e5f5e9;
-            font-family: Arial, sans-serif;
-        }
+:root {
+    --green: #39ff88;
+    --dark: #050a07;
+    --panel: #0b1510;
+    --muted: #91a69a;
+    --border: rgba(57,255,136,.2);
+}
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 22px 8%;
-            border-bottom: 1px solid #193c27;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        .logo {
-            color: #39ff88;
-            font-size: 20px;
-            font-weight: bold;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        nav a {
-            color: #c4d6c9;
-            text-decoration: none;
-            margin-left: 18px;
-            font-size: 14px;
-        }
+body {
+    background: var(--dark);
+    color: #eafff0;
+    font-family: 'Rajdhani', sans-serif;
+    overflow-x: hidden;
+}
 
-        nav a:hover {
-            color: #39ff88;
-        }
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background-image:
+      linear-gradient(rgba(57,255,136,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(57,255,136,.035) 1px, transparent 1px);
+    background-size: 35px 35px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
 
-        .hero {
-            min-height: 75vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 70px 10%;
-        }
+body::after {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: rgba(0,255,100,.07);
+    filter: blur(120px);
+    border-radius: 50%;
+    top: 15%;
+    right: -200px;
+    z-index: -1;
+    pointer-events: none;
+}
 
-        .tag {
-            color: #39ff88;
-            margin-bottom: 20px;
-            letter-spacing: 3px;
-            font-size: 13px;
-        }
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-        h1 {
-            font-size: clamp(38px, 8vw, 70px);
-            margin-bottom: 18px;
-        }
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    background: rgba(5,10,7,.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
 
-        h1 span {
-            color: #39ff88;
-        }
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--green);
+    letter-spacing: 1px;
+}
 
-        .description {
-            color: #a6b8aa;
-            max-width: 550px;
-            line-height: 1.8;
-            font-size: 17px;
-        }
+.logo span {
+    color: white;
+}
 
-        .buttons {
-            margin-top: 30px;
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
+nav {
+    display: flex;
+    gap: 20px;
+}
 
-        .btn {
-            padding: 13px 22px;
-            border: 1px solid #39ff88;
-            border-radius: 5px;
-            text-decoration: none;
-            color: #39ff88;
-            transition: 0.3s;
-        }
+nav a {
+    color: #b8c9bd;
+    font-size: 15px;
+    transition: .3s;
+}
 
-        .btn.primary {
-            background: #39ff88;
-            color: #080d0a;
-        }
+nav a:hover {
+    color: var(--green);
+}
 
-        .btn:hover {
-            background: #27c969;
-            color: #080d0a;
-        }
+.hero {
+    min-height: 90vh;
+    padding: 100px 9%;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 45px;
+}
 
-        section {
-            padding: 65px 10%;
-            border-top: 1px solid #193c27;
-        }
+.status {
+    display: inline-block;
+    color: var(--green);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    background: rgba(57,255,136,.05);
+}
 
-        h2 {
-            color: #39ff88;
-            margin-bottom: 22px;
-            font-size: 28px;
-        }
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(34px, 6vw, 65px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
 
-        section p {
-            color: #a6b8aa;
-            line-height: 1.8;
-        }
+h1 span {
+    color: var(--green);
+    text-shadow: 0 0 25px rgba(57,255,136,.4);
+}
 
-        .skills {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-            gap: 15px;
-        }
+.subtitle {
+    color: var(--green);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
 
-        .skill {
-            background: #101b13;
-            border: 1px solid #245335;
-            padding: 22px;
-            border-radius: 8px;
-            color: #39ff88;
-        }
+.description {
+    color: var(--muted);
+    font-size: 19px;
+    line-height: 1.7;
+    max-width: 520px;
+}
 
-        footer {
-            text-align: center;
-            padding: 30px;
-            color: #718879;
-            border-top: 1px solid #193c27;
-        }
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
 
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 18px;
-            }
+.btn {
+    display: inline-block;
+    padding: 13px 22px;
+    border: 1px solid var(--green);
+    color: var(--green);
+    font-weight: 700;
+    transition: .3s;
+}
 
-            nav a {
-                margin: 0 6px;
-                font-size: 12px;
-            }
+.btn.primary {
+    background: var(--green);
+    color: #041008;
+}
 
-            .hero {
-                min-height: 70vh;
-            }
-        }
-    </style>
+.btn:hover {
+    box-shadow: 0 0 22px rgba(57,255,136,.3);
+    transform: translateY(-3px);
+}
+
+/* FUTURISTIC TERMINAL */
+
+.terminal {
+    position: relative;
+    background: rgba(10,22,14,.9);
+    border: 1px solid var(--border);
+    box-shadow: 0 0 45px rgba(57,255,136,.08);
+    overflow: hidden;
+}
+
+.terminal-head {
+    padding: 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 7px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+}
+
+.terminal-body {
+    padding: 25px;
+    min-height: 260px;
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 2;
+    color: #9ab5a1;
+}
+
+.terminal-body .command {
+    color: var(--green);
+}
+
+.terminal-body .success {
+    color: #d5ffe0;
+}
+
+.cursor {
+    display: inline-block;
+    width: 8px;
+    height: 15px;
+    background: var(--green);
+    vertical-align: middle;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* SECTIONS */
+
+section {
+    padding: 85px 9%;
+    border-top: 1px solid var(--border);
+}
+
+.section-label {
+    color: var(--green);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(23px, 4vw, 34px);
+    margin-bottom: 25px;
+}
+
+.section-text {
+    color: var(--muted);
+    font-size: 19px;
+    line-height: 1.8;
+    max-width: 750px;
+}
+
+/* SKILLS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.card {
+    background: linear-gradient(145deg,#101e14,#080e0a);
+    border: 1px solid var(--border);
+    padding: 25px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--green);
+    box-shadow: 0 0 25px rgba(57,255,136,.08);
+}
+
+.card-icon {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: var(--green);
+}
+
+.card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    margin-bottom: 10px;
+    color: var(--green);
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.tag {
+    display: inline-block;
+    margin-top: 15px;
+    font-size: 12px;
+    color: var(--green);
+    border: 1px solid var(--border);
+    padding: 4px 9px;
+}
+
+/* PROJECTS */
+
+.project {
+    background: #0b1510;
+    border: 1px solid var(--border);
+    padding: 25px;
+}
+
+.project h3 {
+    color: var(--green);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.project p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+
+footer span {
+    color: var(--green);
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+
+    header {
+        padding: 17px 5%;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 85px 7%;
+        gap: 45px;
+    }
+
+    section {
+        padding: 65px 7%;
+    }
+
+    .terminal-body {
+        font-size: 11px;
+        padding: 18px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <div class="logo">JHAIR CYBERSEC.</div>
+<header>
+    <a href="#inicio" class="logo">
+        JHAIR<span> CYBERSEC.</span>
+    </a>
 
-        <nav>
-            <a href="#inicio">Inicio</a>
-            <a href="#sobre-mi">Sobre mí</a>
-            <a href="#habilidades">Habilidades</a>
-            <a href="#proyectos">Proyectos</a>
-        </nav>
-    </header>
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+</header>
 
-    <main>
-        <div class="hero" id="inicio">
+<main>
 
-            <div class="tag">CYBERSECURITY // ETHICAL HACKING</div>
+<!-- INICIO -->
 
-            <h1>Hola, soy <span>JHAIR.</span></h1>
+<div class="hero" id="inicio">
 
-            <p class="description">
-                Explorando el mundo de la tecnología,
-                aprendiendo ciberseguridad y desarrollando
-                conocimientos en hacking ético.
-                Mi camino comienza aquí.
-            </p>
+    <div>
+        <div class="status">● SYSTEM ONLINE</div>
 
-            <div class="buttons">
-                <a href="#proyectos" class="btn primary">
-                    Ver proyectos
-                </a>
-
-                <a href="#sobre-mi" class="btn">
-                    Conocer más
-                </a>
-            </div>
-
+        <div class="subtitle">
+            CYBERSECURITY // ETHICAL HACKING
         </div>
 
-        <section id="sobre-mi">
-            <h2>01. Sobre mí</h2>
+        <h1>
+            HOLA, SOY<br>
+            <span>JHAIR.</span>
+        </h1>
 
-            <p>
-                Soy Jhair, estudiante interesado en la
-                ciberseguridad, la tecnología y la informática.
+        <p class="description">
+            Explorando el mundo de la tecnología,
+            aprendiendo ciberseguridad y desarrollando
+            conocimientos en hacking ético.
+            Mi camino comienza aquí.
+        </p>
 
-                Mi objetivo es aprender sobre seguridad
-                informática, hacking ético y protección
-                de sistemas, construyendo experiencia
-                mediante proyectos y prácticas legales.
-            </p>
-        </section>
+        <div class="buttons">
+            <a href="#proyectos" class="btn primary">
+                Explorar proyectos
+            </a>
 
-        <section id="habilidades">
-            <h2>02. Habilidades</h2>
+            <a href="#sobre-mi" class="btn">
+                Conocer más
+            </a>
+        </div>
+    </div>
 
-            <div class="skills">
-                <div class="skill">Linux</div>
-                <div class="skill">Python</div>
-                <div class="skill">HTML & CSS</div>
-                <div class="skill">Cybersecurity</div>
-                <div class="skill">Ethical Hacking</div>
+    <div class="terminal">
+
+        <div class="terminal-head">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <span style="margin-left:8px">
+                jhair@cybersec: ~
+            </span>
+        </div>
+
+        <div class="terminal-body">
+            <div class="command">
+                $ whoami
+            </div>
+            <div class="success">
+                jhair_cybersec
             </div>
 
-            <p style="margin-top:20px;">
-                Actualmente en proceso de aprendizaje.
-            </p>
-        </section>
+            <br>
 
-        <section id="proyectos">
-            <h2>03. Proyectos</h2>
+            <div class="command">
+                $ cat objectives.txt
+            </div>
+            <div>
+                > Learn cybersecurity
+            </div>
+            <div>
+                > Study ethical hacking
+            </div>
+            <div>
+                > Build real projects
+            </div>
+            <div>
+                > Protect digital systems
+            </div>
 
+            <br>
+
+            <div class="command">
+                $ system_status
+            </div>
+            <div class="success">
+                Learning mode: ACTIVE
+            </div>
+            <div class="success">
+                Future: IN DEVELOPMENT
+            </div>
+
+            <br>
+
+            <span class="command">$</span>
+            <span class="cursor"></span>
+        </div>
+    </div>
+
+</div>
+
+<!-- SOBRE MI -->
+
+<section id="sobre-mi">
+
+    <div class="section-label">01 // IDENTIDAD</div>
+
+    <h2>Sobre mí</h2>
+
+    <p class="section-text">
+        Soy Jhair, estudiante interesado en la
+        ciberseguridad, la informática y la tecnología.
+
+        Estoy construyendo mis conocimientos desde cero,
+        explorando el mundo de Linux, programación,
+        redes y hacking ético.
+
+        Este espacio documenta mi aprendizaje,
+        mis experimentos educativos y mi evolución.
+    </p>
+
+</section>
+
+<!-- HABILIDADES -->
+
+<section id="habilidades">
+
+    <div class="section-label">02 // TECNOLOGÍAS</div>
+
+    <h2>Áreas de aprendizaje</h2>
+
+    <p class="section-text">
+        Tecnologías y conocimientos que estoy
+        estudiando para desarrollar mi futuro
+        en ciberseguridad.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">⌘</div>
+            <h3>LINUX</h3>
             <p>
-                Este espacio estará dedicado a mis proyectos,
-                laboratorios educativos y prácticas de
-                ciberseguridad.
-                
-                Próximamente publicaré mis primeros trabajos.
+                Sistemas operativos y administración
+                básica de entornos Linux.
             </p>
-        </section>
+            <span class="tag">En aprendizaje</span>
+        </div>
 
-    </main>
+        <div class="card">
+            <div class="card-icon">⌨</div>
+            <h3>PYTHON</h3>
+            <p>
+                Fundamentos de programación
+                y automatización.
+            </p>
+            <span class="tag">En aprendizaje</span>
+        </div>
 
-    <footer>
-        <p>© 2026 JHAIR CYBERSEC | Aprendiendo y construyendo.</p>
-    </footer>
+        <div class="card">
+            <div class="card-icon">⌁</div>
+            <h3>NETWORKING</h3>
+            <p>
+                Fundamentos de redes,
+                conexiones y protocolos.
+            </p>
+            <span class="tag">En aprendizaje</span>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⬡</div>
+            <h3>CYBERSECURITY</h3>
+            <p>
+                Fundamentos de seguridad
+                informática y protección.
+            </p>
+            <span class="tag">En aprendizaje</span>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">⌘</div>
+            <h3>HTML & CSS</h3>
+            <p>
+                Desarrollo web y creación
+                de interfaces.
+            </p>
+            <span class="tag">En aprendizaje</span>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">◇</div>
+            <h3>ETHICAL HACKING</h3>
+            <p>
+                Principios de pruebas de seguridad
+                en laboratorios autorizados.
+            </p>
+            <span class="tag">En aprendizaje</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROYECTOS -->
+
+<section id="proyectos">
+
+    <div class="section-label">03 // PORTAFOLIO</div>
+
+    <h2>Mis proyectos</h2>
+
+    <p class="section-text">
+        Aquí publicaré mis trabajos, prácticas
+        y laboratorios educativos.
+    </p>
+
+    <div class="cards">
+
+        <div class="project">
+            <h3>01. JHAIR CYBERSEC</h3>
+            <p>
+                Creación de mi propio portafolio
+                web utilizando HTML y CSS.
+            </p>
+            <span class="tag">Desarrollo web</span>
+        </div>
+
+        <div class="project">
+            <h3>02. LINUX LAB</h3>
+            <p>
+                Espacio para documentar mis
+                prácticas y aprendizaje de Linux.
+            </p>
+            <span class="tag">Próximamente</span>
+        </div>
+
+        <div class="project">
+            <h3>03. PYTHON PROJECTS</h3>
+            <p>
+                Futuros ejercicios y herramientas
+                educativas desarrolladas con Python.
+            </p>
+            <span class="tag">Próximamente</span>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACTO -->
+
+<section id="contacto">
+
+    <div class="section-label">04 // CONEXIÓN</div>
+
+    <h2>Conectemos</h2>
+
+    <p class="section-text">
+        Este es el comienzo de mi camino
+        en el mundo de la ciberseguridad.
+        Próximamente compartiré nuevos
+        proyectos y aprendizajes.
+    </p>
+
+    <div class="buttons">
+        <a
+          href="https://github.com/jhairtupa34-stack"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn primary">
+            Mi GitHub
+        </a>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <p>
+        © 2026 <span>JHAIR CYBERSEC</span>
+    </p>
+    <p style="margin-top:8px">
+        LEARN • BUILD • PROTECT
+    </p>
+</footer>
 
 </body>
 </html>
