@@ -1,397 +1,154 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>JHAIR CYBERSEC | Ethical Hacking</title>
-
-<meta name="description" content="Portafolio de JHAIR CYBERSEC. Aprendizaje de ciberseguridad, tecnología y hacking ético.">
-
-<meta name="theme-color" content="#050a07">
+<title>Fiesta de Promoción | 6to B</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
-
-:root {
-    --green: #39ff88;
-    --dark: #050a07;
-    --panel: #0b1510;
-    --muted: #91a69a;
-    --border: rgba(57,255,136,.2);
-}
-
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 body {
-    background: var(--dark);
-    color: #eafff0;
-    font-family: 'Rajdhani', sans-serif;
-    overflow-x: hidden;
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    background-image:
-      linear-gradient(rgba(57,255,136,.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(57,255,136,.035) 1px, transparent 1px);
-    background-size: 35px 35px;
-    mask-image: linear-gradient(to bottom, black, transparent 90%);
-}
-
-body::after {
-    content: "";
-    position: fixed;
-    width: 400px;
-    height: 400px;
-    background: rgba(0,255,100,.07);
-    filter: blur(120px);
-    border-radius: 50%;
-    top: 15%;
-    right: -200px;
-    z-index: -1;
-    pointer-events: none;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-header {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 8%;
-    background: rgba(5,10,7,.92);
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid var(--border);
-}
-
-.logo {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 17px;
-    font-weight: 800;
-    color: var(--green);
-    letter-spacing: 1px;
-}
-
-.logo span {
+    font-family: Georgia, serif;
+    background: #080808;
     color: white;
-}
-
-nav {
-    display: flex;
-    gap: 20px;
-}
-
-nav a {
-    color: #b8c9bd;
-    font-size: 15px;
-    transition: .3s;
-}
-
-nav a:hover {
-    color: var(--green);
+    text-align: center;
 }
 
 .hero {
-    min-height: 90vh;
-    padding: 100px 9%;
-    display: grid;
-    grid-template-columns: 1.1fr .9fr;
+    min-height: 100vh;
+    padding: 55px 18px;
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 45px;
+    justify-content: center;
+    background:
+    radial-gradient(circle at top, #49300d 0%, #111 45%, #050505 100%);
 }
 
-.status {
-    display: inline-block;
-    color: var(--green);
-    border: 1px solid var(--border);
-    padding: 8px 14px;
-    font-size: 13px;
-    letter-spacing: 2px;
+.crest {
+    color: #d9ae55;
+    font-size: 38px;
+    border: 2px solid #c49a43;
+    padding: 12px 22px;
     margin-bottom: 25px;
-    background: rgba(57,255,136,.05);
-}
-
-h1 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(34px, 6vw, 65px);
-    line-height: 1.2;
-    margin-bottom: 20px;
-}
-
-h1 span {
-    color: var(--green);
-    text-shadow: 0 0 25px rgba(57,255,136,.4);
+    letter-spacing: 5px;
 }
 
 .subtitle {
-    color: var(--green);
-    font-family: 'Orbitron', sans-serif;
+    color: #d9b76a;
+    letter-spacing: 6px;
     font-size: 13px;
-    letter-spacing: 2px;
     margin-bottom: 20px;
 }
 
+h1 {
+    font-size: clamp(38px, 9vw, 75px);
+    color: #e6c477;
+    text-shadow: 0 0 25px #a8792d;
+    margin-bottom: 18px;
+}
+
 .description {
-    color: var(--muted);
-    font-size: 19px;
-    line-height: 1.7;
-    max-width: 520px;
-}
-
-.buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 30px;
-}
-
-.btn {
-    display: inline-block;
-    padding: 13px 22px;
-    border: 1px solid var(--green);
-    color: var(--green);
-    font-weight: 700;
-    transition: .3s;
-}
-
-.btn.primary {
-    background: var(--green);
-    color: #041008;
-}
-
-.btn:hover {
-    box-shadow: 0 0 22px rgba(57,255,136,.3);
-    transform: translateY(-3px);
-}
-
-/* FUTURISTIC TERMINAL */
-
-.terminal {
-    position: relative;
-    background: rgba(10,22,14,.9);
-    border: 1px solid var(--border);
-    box-shadow: 0 0 45px rgba(57,255,136,.08);
-    overflow: hidden;
-}
-
-.terminal-head {
-    padding: 14px;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    gap: 7px;
-    align-items: center;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.dot {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--green);
-    box-shadow: 0 0 10px var(--green);
-}
-
-.terminal-body {
-    padding: 25px;
-    min-height: 260px;
-    font-family: monospace;
-    font-size: 13px;
-    line-height: 2;
-    color: #9ab5a1;
-}
-
-.terminal-body .command {
-    color: var(--green);
-}
-
-.terminal-body .success {
-    color: #d5ffe0;
-}
-
-.cursor {
-    display: inline-block;
-    width: 8px;
-    height: 15px;
-    background: var(--green);
-    vertical-align: middle;
-    animation: blink 1s infinite;
-}
-
-@keyframes blink {
-    50% { opacity: 0; }
-}
-
-/* SECTIONS */
-
-section {
-    padding: 85px 9%;
-    border-top: 1px solid var(--border);
-}
-
-.section-label {
-    color: var(--green);
-    font-family: 'Orbitron', sans-serif;
-    font-size: 12px;
-    letter-spacing: 3px;
-    margin-bottom: 12px;
-}
-
-h2 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(23px, 4vw, 34px);
-    margin-bottom: 25px;
-}
-
-.section-text {
-    color: var(--muted);
-    font-size: 19px;
+    max-width: 600px;
+    color: #ddd;
     line-height: 1.8;
+    font-size: 17px;
+}
+
+.photo {
+    width: 100%;
+    max-width: 850px;
+    margin: 35px auto;
+    border: 2px solid #c49a43;
+    box-shadow: 0 0 30px #8b6428;
+    border-radius: 8px;
+}
+
+.photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.class-name {
+    font-size: 48px;
+    color: #e6c477;
+    margin: 15px;
+}
+
+.message {
+    color: #ccc;
+    font-size: 18px;
+    font-style: italic;
+    margin: 20px auto;
+    max-width: 550px;
+    line-height: 1.8;
+}
+
+.details {
+    width: 100%;
     max-width: 750px;
-}
-
-/* SKILLS */
-
-.cards {
+    margin: 35px auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
-    gap: 18px;
-    margin-top: 35px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
 }
 
-.card {
-    background: linear-gradient(145deg,#101e14,#080e0a);
-    border: 1px solid var(--border);
-    padding: 25px;
+.detail {
+    border: 1px solid #b58b42;
+    padding: 25px 10px;
+    background: #151515;
+    border-radius: 8px;
+}
+
+.detail h3 {
+    color: #d9b76a;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+}
+
+.detail p {
+    color: #eee;
+    line-height: 1.7;
+}
+
+.button {
+    display: inline-block;
+    text-decoration: none;
+    background: linear-gradient(135deg, #f0d18a, #a8792d);
+    color: #090909;
+    padding: 16px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    margin: 20px;
     transition: .3s;
 }
 
-.card:hover {
-    transform: translateY(-6px);
-    border-color: var(--green);
-    box-shadow: 0 0 25px rgba(57,255,136,.08);
-}
-
-.card-icon {
-    font-size: 28px;
-    margin-bottom: 15px;
-    color: var(--green);
-}
-
-.card h3 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 15px;
-    margin-bottom: 10px;
-    color: var(--green);
-}
-
-.card p {
-    color: var(--muted);
-    font-size: 16px;
-    line-height: 1.5;
-}
-
-.tag {
-    display: inline-block;
-    margin-top: 15px;
-    font-size: 12px;
-    color: var(--green);
-    border: 1px solid var(--border);
-    padding: 4px 9px;
-}
-
-/* PROJECTS */
-
-.project {
-    background: #0b1510;
-    border: 1px solid var(--border);
-    padding: 25px;
-}
-
-.project h3 {
-    color: var(--green);
-    font-family: 'Orbitron', sans-serif;
-    font-size: 16px;
-    margin-bottom: 12px;
-}
-
-.project p {
-    color: var(--muted);
-    line-height: 1.6;
+.button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #d9b76a;
 }
 
 footer {
-    text-align: center;
     padding: 35px 15px;
-    color: var(--muted);
-    border-top: 1px solid var(--border);
+    border-top: 1px solid #9d7839;
+    color: #c5a45e;
+    line-height: 2;
 }
 
-footer span {
-    color: var(--green);
-}
-
-/* MOBILE */
-
-@media(max-width:750px) {
-
-    header {
-        padding: 17px 5%;
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    nav {
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    nav a {
-        font-size: 13px;
-    }
-
-    .hero {
+@media(max-width: 600px) {
+    .details {
         grid-template-columns: 1fr;
-        padding: 85px 7%;
-        gap: 45px;
+        max-width: 350px;
     }
 
-    section {
-        padding: 65px 7%;
-    }
-
-    .terminal-body {
-        font-size: 11px;
-        padding: 18px;
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    *, *::before, *::after {
-        scroll-behavior: auto !important;
-        animation: none !important;
-        transition: none !important;
+    .description {
+        font-size: 15px;
     }
 }
 </style>
@@ -399,299 +156,68 @@ footer span {
 
 <body>
 
-<header>
-    <a href="#inicio" class="logo">
-        JHAIR<span> CYBERSEC.</span>
+<section class="hero">
+
+    <div class="crest">IL</div>
+
+    <p class="subtitle">COLEGIO IGNACIO LEÓN</p>
+
+    <h1>Fiesta de Promoción</h1>
+
+    <p class="description">
+        La promoción 6to «B» tiene el honor de invitarte
+        a compartir una noche especial llena de alegría,
+        recuerdos y momentos inolvidables.
+    </p>
+
+    <div class="photo">
+        <!-- Sube tu fotografía al repositorio -->
+        <img src="promocion.jpg"
+        alt="Fotografía de la promoción 6to B">
+    </div>
+
+    <div class="class-name">6to «B»</div>
+
+    <p class="message">
+        "Cada final representa el comienzo de una
+        nueva historia. Celebremos juntos este
+        momento que quedará para siempre
+        en nuestros recuerdos."
+    </p>
+
+    <div class="details">
+
+        <div class="detail">
+            <h3>FECHA</h3>
+            <p> [Día y fecha]</p>
+        </div>
+
+        <div class="detail">
+            <h3>HORA</h3>
+            <p>[Hora del evento]</p>
+        </div>
+
+        <div class="detail">
+            <h3>LUGAR</h3>
+            <p>[Nombre del salón]</p>
+        </div>
+
+    </div>
+
+    <a class="button"
+    href="https://wa.me/591XXXXXXXXX?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20la%20fiesta%20de%20promoci%C3%B3n."
+    target="_blank">
+        CONFIRMAR ASISTENCIA
     </a>
 
-    <nav>
-        <a href="#inicio">Inicio</a>
-        <a href="#sobre-mi">Sobre mí</a>
-        <a href="#habilidades">Habilidades</a>
-        <a href="#proyectos">Proyectos</a>
-        <a href="#contacto">Contacto</a>
-    </nav>
-</header>
-
-<main>
-
-<!-- INICIO -->
-
-<div class="hero" id="inicio">
-
-    <div>
-        <div class="status">● SYSTEM ONLINE</div>
-
-        <div class="subtitle">
-            CYBERSECURITY // ETHICAL HACKING
-        </div>
-
-        <h1>
-            HOLA, SOY<br>
-            <span>JHAIR.</span>
-        </h1>
-
-        <p class="description">
-            Explorando el mundo de la tecnología,
-            aprendiendo ciberseguridad y desarrollando
-            conocimientos en hacking ético.
-            Mi camino comienza aquí.
-        </p>
-
-        <div class="buttons">
-            <a href="#proyectos" class="btn primary">
-                Explorar proyectos
-            </a>
-
-            <a href="#sobre-mi" class="btn">
-                Conocer más
-            </a>
-        </div>
-    </div>
-
-    <div class="terminal">
-
-        <div class="terminal-head">
-            <div class="dot"></div>
-            <div class="dot"></div>
-            <div class="dot"></div>
-            <span style="margin-left:8px">
-                jhair@cybersec: ~
-            </span>
-        </div>
-
-        <div class="terminal-body">
-            <div class="command">
-                $ whoami
-            </div>
-            <div class="success">
-                jhair_cybersec
-            </div>
-
-            <br>
-
-            <div class="command">
-                $ cat objectives.txt
-            </div>
-            <div>
-                > Learn cybersecurity
-            </div>
-            <div>
-                > Study ethical hacking
-            </div>
-            <div>
-                > Build real projects
-            </div>
-            <div>
-                > Protect digital systems
-            </div>
-
-            <br>
-
-            <div class="command">
-                $ system_status
-            </div>
-            <div class="success">
-                Learning mode: ACTIVE
-            </div>
-            <div class="success">
-                Future: IN DEVELOPMENT
-            </div>
-
-            <br>
-
-            <span class="command">$</span>
-            <span class="cursor"></span>
-        </div>
-    </div>
-
-</div>
-
-<!-- SOBRE MI -->
-
-<section id="sobre-mi">
-
-    <div class="section-label">01 // IDENTIDAD</div>
-
-    <h2>Sobre mí</h2>
-
-    <p class="section-text">
-        Soy Jhair, estudiante interesado en la
-        ciberseguridad, la informática y la tecnología.
-
-        Estoy construyendo mis conocimientos desde cero,
-        explorando el mundo de Linux, programación,
-        redes y hacking ético.
-
-        Este espacio documenta mi aprendizaje,
-        mis experimentos educativos y mi evolución.
-    </p>
+    <footer>
+        <h2>¡TE ESPERAMOS!</h2>
+        <p>Promoción 6to «B»</p>
+        <p>Colegio Ignacio León</p>
+        <p>Una noche para recordar siempre.</p>
+    </footer>
 
 </section>
-
-<!-- HABILIDADES -->
-
-<section id="habilidades">
-
-    <div class="section-label">02 // TECNOLOGÍAS</div>
-
-    <h2>Áreas de aprendizaje</h2>
-
-    <p class="section-text">
-        Tecnologías y conocimientos que estoy
-        estudiando para desarrollar mi futuro
-        en ciberseguridad.
-    </p>
-
-    <div class="cards">
-
-        <div class="card">
-            <div class="card-icon">⌘</div>
-            <h3>LINUX</h3>
-            <p>
-                Sistemas operativos y administración
-                básica de entornos Linux.
-            </p>
-            <span class="tag">En aprendizaje</span>
-        </div>
-
-        <div class="card">
-            <div class="card-icon">⌨</div>
-            <h3>PYTHON</h3>
-            <p>
-                Fundamentos de programación
-                y automatización.
-            </p>
-            <span class="tag">En aprendizaje</span>
-        </div>
-
-        <div class="card">
-            <div class="card-icon">⌁</div>
-            <h3>NETWORKING</h3>
-            <p>
-                Fundamentos de redes,
-                conexiones y protocolos.
-            </p>
-            <span class="tag">En aprendizaje</span>
-        </div>
-
-        <div class="card">
-            <div class="card-icon">⬡</div>
-            <h3>CYBERSECURITY</h3>
-            <p>
-                Fundamentos de seguridad
-                informática y protección.
-            </p>
-            <span class="tag">En aprendizaje</span>
-        </div>
-
-        <div class="card">
-            <div class="card-icon">⌘</div>
-            <h3>HTML & CSS</h3>
-            <p>
-                Desarrollo web y creación
-                de interfaces.
-            </p>
-            <span class="tag">En aprendizaje</span>
-        </div>
-
-        <div class="card">
-            <div class="card-icon">◇</div>
-            <h3>ETHICAL HACKING</h3>
-            <p>
-                Principios de pruebas de seguridad
-                en laboratorios autorizados.
-            </p>
-            <span class="tag">En aprendizaje</span>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- PROYECTOS -->
-
-<section id="proyectos">
-
-    <div class="section-label">03 // PORTAFOLIO</div>
-
-    <h2>Mis proyectos</h2>
-
-    <p class="section-text">
-        Aquí publicaré mis trabajos, prácticas
-        y laboratorios educativos.
-    </p>
-
-    <div class="cards">
-
-        <div class="project">
-            <h3>01. JHAIR CYBERSEC</h3>
-            <p>
-                Creación de mi propio portafolio
-                web utilizando HTML y CSS.
-            </p>
-            <span class="tag">Desarrollo web</span>
-        </div>
-
-        <div class="project">
-            <h3>02. LINUX LAB</h3>
-            <p>
-                Espacio para documentar mis
-                prácticas y aprendizaje de Linux.
-            </p>
-            <span class="tag">Próximamente</span>
-        </div>
-
-        <div class="project">
-            <h3>03. PYTHON PROJECTS</h3>
-            <p>
-                Futuros ejercicios y herramientas
-                educativas desarrolladas con Python.
-            </p>
-            <span class="tag">Próximamente</span>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- CONTACTO -->
-
-<section id="contacto">
-
-    <div class="section-label">04 // CONEXIÓN</div>
-
-    <h2>Conectemos</h2>
-
-    <p class="section-text">
-        Este es el comienzo de mi camino
-        en el mundo de la ciberseguridad.
-        Próximamente compartiré nuevos
-        proyectos y aprendizajes.
-    </p>
-
-    <div class="buttons">
-        <a
-          href="https://github.com/jhairtupa34-stack"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn primary">
-            Mi GitHub
-        </a>
-    </div>
-
-</section>
-
-</main>
-
-<footer>
-    <p>
-        © 2026 <span>JHAIR CYBERSEC</span>
-    </p>
-    <p style="margin-top:8px">
-        LEARN • BUILD • PROTECT
-    </p>
-</footer>
 
 </body>
 </html>
