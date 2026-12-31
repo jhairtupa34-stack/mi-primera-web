@@ -2,365 +2,228 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080d0a">
-  <meta name="description" content="JHAIR CYBERSEC | Ciberseguridad, hacking ético y tecnología.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050807">
+<title>JHAIR CYBERSEC | Ethical Hacker</title>
 
-  <title>JHAIR CYBERSEC | Ciberseguridad</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #080d0a;
-      color: #eeeeee;
-      line-height: 1.7;
-    }
-
-    header {
-      background: #0d1510;
-      border-bottom: 1px solid #183c25;
-      padding: 18px 8%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo-icon {
-      width: 43px;
-      height: 43px;
-      border: 2px solid #20c968;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      color: #20c968;
-      font-weight: bold;
-      font-size: 17px;
-    }
-
-    .logo h2 {
-      font-size: 19px;
-      letter-spacing: 1px;
-    }
-
-    .logo span {
-      color: #20c968;
-    }
-
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: #cccccc;
-      font-size: 14px;
-      transition: .3s;
-    }
-
-    nav a:hover {
-      color: #20c968;
-    }
-
-    .hero {
-      min-height: 520px;
-      padding: 100px 10%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background:
-        linear-gradient(90deg, #080d0a 35%, rgba(8,13,10,.82)),
-        radial-gradient(circle at 80% 40%, #16452b, #080d0a 65%);
-    }
-
-    .tag {
-      color: #20c968;
-      font-size: 13px;
-      letter-spacing: 3px;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: clamp(35px, 6vw, 62px);
-      line-height: 1.2;
-      max-width: 750px;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 span {
-      color: #20c968;
-    }
-
-    .hero p {
-      max-width: 600px;
-      color: #b6bdb8;
-      margin-bottom: 30px;
-    }
-
-    .btn {
-      display: inline-block;
-      width: fit-content;
-      padding: 12px 25px;
-      border: 1px solid #20c968;
-      color: #20c968;
-      text-decoration: none;
-      border-radius: 5px;
-      transition: .3s;
-    }
-
-    .btn:hover {
-      background: #20c968;
-      color: #080d0a;
-    }
-
-    section {
-      padding: 75px 10%;
-    }
-
-    .section-title {
-      font-size: 29px;
-      margin-bottom: 12px;
-    }
-
-    .section-title span {
-      color: #20c968;
-    }
-
-    .line {
-      width: 55px;
-      height: 3px;
-      background: #20c968;
-      margin-bottom: 30px;
-    }
-
-    .about p {
-      max-width: 800px;
-      color: #b6bdb8;
-    }
-
-    .services {
-      background: #0d1510;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      padding: 25px;
-      background: #111c15;
-      border: 1px solid #1d3826;
-      border-radius: 7px;
-      transition: .3s;
-    }
-
-    .card:hover {
-      border-color: #20c968;
-      transform: translateY(-4px);
-    }
-
-    .card h3 {
-      color: #20c968;
-      margin-bottom: 12px;
-    }
-
-    .card p {
-      color: #b6bdb8;
-      font-size: 14px;
-    }
-
-    .projects p,
-    .contact p {
-      color: #b6bdb8;
-      margin-bottom: 15px;
-    }
-
-    .contact {
-      background: #0d1510;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      border-top: 1px solid #183c25;
-      color: #888;
-      font-size: 13px;
-    }
-
-    footer span {
-      color: #20c968;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        padding: 18px 5%;
-      }
-
-      nav {
-        gap: 12px;
-      }
-
-      .hero {
-        padding: 80px 7%;
-      }
-
-      section {
-        padding: 60px 7%;
-      }
-    }
-  </style>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#050807;
+ color:#d8e5dc;
+ font-family:Consolas,monospace;
+ line-height:1.7;
+ overflow-x:hidden;
+}
+:root{--green:#00ff73;--dark:#080e0a}
+header{
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:15px;
+ padding:20px 8%;
+ background:#080d0a;
+ border-bottom:1px solid #164b2b;
+ position:sticky;top:0;z-index:10;
+}
+.logo{font-size:20px;font-weight:bold;color:white}
+.logo span{color:var(--green)}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{
+ color:#9aa99e;text-decoration:none;font-size:13px;
+}
+nav a:hover{color:var(--green)}
+.hero{
+ min-height:570px;padding:100px 10%;
+ display:flex;flex-direction:column;
+ justify-content:center;position:relative;
+ background:
+ radial-gradient(ellipse at 80% 40%,#10351e 0%,transparent 50%),
+ linear-gradient(135deg,#050807,#080e0a);
+}
+.hero:before{
+ content:"";position:absolute;inset:0;
+ background-image:linear-gradient(#00ff7308 1px,transparent 1px),
+ linear-gradient(90deg,#00ff7308 1px,transparent 1px);
+ background-size:35px 35px;
+ pointer-events:none;
+}
+.hero>*{position:relative}
+.status{color:var(--green);font-size:13px;margin-bottom:25px}
+.status:before{content:"● ";animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+h1{font-size:clamp(35px,6vw,65px);line-height:1.2}
+h1 span{color:var(--green)}
+.hero p{max-width:650px;color:#aab8ae;margin:25px 0}
+.btn{
+ display:inline-block;width:fit-content;
+ padding:12px 22px;border:1px solid var(--green);
+ color:var(--green);text-decoration:none;
+ transition:.3s;
+}
+.btn:hover{background:var(--green);color:#000}
+.terminal{
+ max-width:600px;background:#080e0a;
+ border:1px solid #17542f;border-radius:6px;
+ margin-top:35px;padding:18px;
+ box-shadow:0 0 25px #00ff7310;
+}
+.terminal-head{color:#8b9d90;font-size:12px;
+ border-bottom:1px solid #193522;padding-bottom:10px}
+.terminal p{font-size:13px;margin:8px 0;color:#a7b7aa}
+.terminal span{color:var(--green)}
+.cursor{animation:blink .8s infinite;color:var(--green)}
+section{padding:75px 10%}
+.title{font-size:28px;margin-bottom:10px}
+.title span{color:var(--green)}
+.line{width:55px;height:3px;background:var(--green);margin-bottom:30px}
+.about p,.projects p,.contact p{color:#aab8ae;max-width:800px}
+.services{background:#080e0a;border-top:1px solid #132d1d;border-bottom:1px solid #132d1d}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{
+ background:#0b130e;border:1px solid #193d26;
+ padding:25px;border-radius:5px;transition:.3s
+}
+.card:hover{border-color:var(--green);transform:translateY(-4px)}
+.card small{color:var(--green)}
+.card h3{margin:10px 0;color:#e5f5e9}
+.card p{font-size:13px;color:#aab8ae}
+.project-box{
+ margin-top:20px;padding:22px;
+ border-left:3px solid var(--green);
+ background:#0b130e;
+}
+.project-box span{color:var(--green)}
+.contact{background:#080e0a}
+footer{
+ text-align:center;padding:25px;
+ border-top:1px solid #193522;
+ color:#849388;font-size:12px;
+}
+footer span{color:var(--green)}
+@media(max-width:600px){
+ header{padding:15px 5%}
+ nav{gap:12px}
+ .hero{padding:75px 7%}
+ section{padding:60px 7%}
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="logo">
-      <div class="logo-icon">JT</div>
-      <h2>JHAIR <span>CYBERSEC</span></h2>
-    </div>
+<header>
+ <div class="logo">JHAIR <span>CYBERSEC_</span></div>
+ <nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#sobre">Perfil</a>
+  <a href="#areas">Especialidades</a>
+  <a href="#proyectos">Proyectos</a>
+  <a href="#contacto">Contacto</a>
+ </nav>
+</header>
 
-    <nav>
-      <a href="#inicio">Inicio</a>
-      <a href="#sobre">Sobre mí</a>
-      <a href="#areas">Áreas</a>
-      <a href="#proyectos">Proyectos</a>
-      <a href="#contacto">Contacto</a>
-    </nav>
-  </header>
+<main>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="tag">CYBERSECURITY | ETHICAL HACKING</div>
+<section class="hero" id="inicio">
 
-      <h1>
-        Protegiendo el mundo digital con
-        <span>conocimiento y tecnología.</span>
-      </h1>
+ <div class="status">SYSTEM ONLINE // SECURITY MODE</div>
 
-      <p>
-        Bienvenido a JHAIR CYBERSEC, un espacio dedicado
-        al aprendizaje, la innovación y la ciberseguridad.
-        Explorando el mundo de la tecnología y la protección
-        de los sistemas digitales.
-      </p>
+ <h1>
+  THINK LIKE A <span>HACKER.</span><br>
+  PROTECT LIKE A <span>PROFESSIONAL.</span>
+ </h1>
 
-      <a href="#sobre" class="btn">Conocer más</a>
-    </section>
+ <p>
+  Explorando el mundo de la ciberseguridad,
+  el hacking ético y la tecnología.
+  El conocimiento es la primera línea de defensa.
+ </p>
 
-    <section class="about" id="sobre">
-      <h2 class="section-title">Sobre <span>JHAIR CYBERSEC</span></h2>
-      <div class="line"></div>
+ <a href="#sobre" class="btn">[ EXPLORAR PERFIL ]</a>
 
-      <p>
-        JHAIR CYBERSEC es una marca personal orientada al
-        mundo de la ciberseguridad y la tecnología.
-        Su objetivo es desarrollar conocimientos en seguridad
-        informática, hacking ético y protección digital,
-        promoviendo el uso responsable de la tecnología.
-      </p>
-    </section>
+ <div class="terminal">
+  <div class="terminal-head">root@jhair-cybersec:~</div>
+  <p><span>$</span> initializing security environment...</p>
+  <p><span>[ OK ]</span> Ethical hacking</p>
+  <p><span>[ OK ]</span> Cybersecurity research</p>
+  <p><span>[ OK ]</span> Continuous learning</p>
+  <p><span>$</span> Welcome to JHAIR CYBERSEC<span class="cursor">_</span></p>
+ </div>
 
-    <section class="services" id="areas">
-      <h2 class="section-title">Áreas de <span>interés</span></h2>
-      <div class="line"></div>
+</section>
 
-      <div class="cards">
+<section id="sobre">
+ <h2 class="title">ABOUT <span>ME</span></h2>
+ <div class="line"></div>
+ <p>
+  JHAIR CYBERSEC es una marca personal dedicada
+  al aprendizaje y desarrollo en ciberseguridad.
+  Un espacio donde la tecnología, la investigación
+  y el hacking ético forman parte de un mismo objetivo:
+  comprender el mundo digital y contribuir a protegerlo.
+ </p>
+</section>
 
-        <div class="card">
-          <h3>Ciberseguridad</h3>
-          <p>
-            Aprendizaje sobre protección de sistemas,
-            redes e información digital.
-          </p>
-        </div>
+<section class="services" id="areas">
+ <h2 class="title">CYBER <span>SECURITY</span></h2>
+ <div class="line"></div>
 
-        <div class="card">
-          <h3>Hacking ético</h3>
-          <p>
-            Comprensión de vulnerabilidades y seguridad
-            mediante prácticas autorizadas.
-          </p>
-        </div>
+ <div class="cards">
 
-        <div class="card">
-          <h3>Pentesting</h3>
-          <p>
-            Estudio de metodologías de evaluación
-            de seguridad en entornos controlados.
-          </p>
-        </div>
+  <div class="card">
+   <small>01 // SECURITY</small>
+   <h3>Ciberseguridad</h3>
+   <p>Protección de sistemas, redes e información digital.</p>
+  </div>
 
-        <div class="card">
-          <h3>Tecnología</h3>
-          <p>
-            Exploración de herramientas, sistemas
-            operativos y nuevas tecnologías.
-          </p>
-        </div>
+  <div class="card">
+   <small>02 // ETHICAL HACKING</small>
+   <h3>Hacking ético</h3>
+   <p>Investigación de seguridad con autorización y responsabilidad.</p>
+  </div>
 
-      </div>
-    </section>
+  <div class="card">
+   <small>03 // PENTESTING</small>
+   <h3>Pentesting</h3>
+   <p>Evaluación de seguridad en entornos controlados.</p>
+  </div>
 
-    <section class="projects" id="proyectos">
-      <h2 class="section-title">Mis <span>proyectos</span></h2>
-      <div class="line"></div>
+  <div class="card">
+   <small>04 // TECHNOLOGY</small>
+   <h3>Linux & Technology</h3>
+   <p>Aprendizaje de sistemas operativos y herramientas tecnológicas.</p>
+  </div>
 
-      <p>
-        Este espacio estará dedicado a documentar mis
-        aprendizajes, prácticas y proyectos relacionados
-        con la ciberseguridad.
-      </p>
+ </div>
+</section>
 
-      <p>
-        Cada proyecto representa una oportunidad
-        para aprender, investigar y mejorar.
-      </p>
-    </section>
+<section id="proyectos">
+ <h2 class="title">MY <span>PROJECTS</span></h2>
+ <div class="line"></div>
+ <p>
+  Documentación de aprendizajes, prácticas y proyectos
+  relacionados con la tecnología y la seguridad informática.
+ </p>
+ <div class="project-box">
+  <span>[ STATUS ]</span> Building knowledge...<br>
+  <span>[ OBJECTIVE ]</span> Become a cybersecurity professional.
+ </div>
+</section>
 
-    <section class="contact" id="contacto">
-      <h2 class="section-title">Contacto</h2>
-      <div class="line"></div>
+<section class="contact" id="contacto">
+ <h2 class="title">CONTACT <span>INFO</span></h2>
+ <div class="line"></div>
+ <p>JHAIR CYBERSEC | Bolivia</p>
+ <p>Cybersecurity • Ethical Hacking • Technology</p>
+ </section>
 
-      <p>
-        JHAIR CYBERSEC | Aprendiendo, creando y protegiendo
-        el futuro digital.
-      </p>
+</main>
 
-      <p>
-        Bolivia
-      </p>
-    </section>
-  </main>
-
-  <footer>
-    <p>
-      © 2026 <span>JHAIR CYBERSEC</span>.
-      Todos los derechos reservados.
-    </p>
-    <p>Ethical Hacking | Cybersecurity | Technology</p>
-  </footer>
+<footer>
+ <p>© 2026 <span>JHAIR CYBERSEC</span> | All rights reserved.</p>
+ <p>LEARN. RESEARCH. PROTECT.</p>
+</footer>
 
 </body>
 </html>
